@@ -1,0 +1,2308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>JARVIS AI</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    margin: 0;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #0b2940 0%,
+            #02070d 45%,
+            #000 100%
+        );
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+}
+
+.container {
+
+    width: 92%;
+
+    max-width: 800px;
+
+    padding: 30px 0;
+
+    text-align: center;
+
+}
+
+h1 {
+
+    margin: 0;
+
+    font-size:
+        clamp(45px, 10vw, 80px);
+
+    letter-spacing: 12px;
+
+    color: #67d9ff;
+
+    text-shadow:
+        0 0 10px #67d9ff,
+        0 0 30px #009dff,
+        0 0 70px #0066ff;
+
+}
+
+.subtitle {
+
+    margin-top: 5px;
+
+    color: #7895a8;
+
+    letter-spacing: 4px;
+
+    font-size: 12px;
+
+}
+
+.orb {
+
+    width: 190px;
+
+    height: 190px;
+
+    margin:
+        45px auto 30px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #e1faff 0%,
+            #6ee7ff 12%,
+            #00aaff 35%,
+            #0066aa 60%,
+            #001827 100%
+        );
+
+    box-shadow:
+        0 0 20px #55dfff,
+        0 0 60px #009dff,
+        0 0 120px
+        rgba(0,157,255,.5);
+
+    animation:
+        pulse 2.5s
+        infinite
+        ease-in-out;
+
+}
+
+.orb.listening {
+
+    animation:
+        listening .6s
+        infinite
+        alternate;
+
+    box-shadow:
+        0 0 30px white,
+        0 0 80px #00c8ff,
+        0 0 150px #008cff;
+
+}
+
+.orb.thinking {
+
+    animation:
+        thinking .9s
+        infinite
+        linear;
+
+}
+
+@keyframes pulse {
+
+    0%,100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.07);
+    }
+
+}
+
+@keyframes listening {
+
+    from {
+        transform: scale(.95);
+    }
+
+    to {
+        transform: scale(1.12);
+    }
+
+}
+
+@keyframes thinking {
+
+    from {
+        transform:
+            rotate(0deg)
+            scale(1);
+    }
+
+    to {
+        transform:
+            rotate(360deg)
+            scale(1.08);
+    }
+
+}
+
+.status {
+
+    margin: 15px 0;
+
+    color: #7895a8;
+
+    font-size: 14px;
+
+}
+
+.talk-button {
+
+    border:
+        1px solid #28c9ff;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,160,255,.25),
+            rgba(0,60,100,.5)
+        );
+
+    color: #bdefff;
+
+    padding:
+        17px 30px;
+
+    border-radius:
+        50px;
+
+    font-size:
+        16px;
+
+    font-weight:
+        bold;
+
+    cursor:
+        pointer;
+
+    box-shadow:
+        0 0 20px
+        rgba(0,180,255,.2);
+
+    transition:
+        .2s;
+
+}
+
+.talk-button:hover {
+
+    transform:
+        scale(1.04);
+
+    box-shadow:
+        0 0 30px
+        rgba(0,200,255,.5);
+
+}
+
+.output {
+
+    margin-top:
+        30px;
+
+    min-height:
+        110px;
+
+    padding:
+        25px;
+
+    border-radius:
+        20px;
+
+    background:
+        rgba(5,20,32,.85);
+
+    border:
+        1px solid
+        rgba(70,190,255,.2);
+
+    color:
+        #d8f6ff;
+
+    line-height:
+        1.6;
+
+    font-size:
+        16px;
+
+    text-align:
+        left;
+
+    white-space:
+        pre-wrap;
+
+}
+
+.label-you {
+
+    color:
+        #58cfff;
+
+    font-weight:
+        bold;
+
+}
+
+.label-jarvis {
+
+    color:
+        #b7f0ff;
+
+    font-weight:
+        bold;
+
+}
+
+.controls {
+
+    margin-top:
+        20px;
+
+    display:
+        flex;
+
+    justify-content:
+        center;
+
+    gap:
+        10px;
+
+    flex-wrap:
+        wrap;
+
+}
+
+.small-button {
+
+    padding:
+        10px 15px;
+
+    border-radius:
+        10px;
+
+    border:
+        1px solid
+        rgba(100,200,255,.2);
+
+    background:
+        rgba(255,255,255,.04);
+
+    color:
+        #8bb5c8;
+
+    cursor:
+        pointer;
+
+}
+
+.small-button:hover {
+
+    background:
+        rgba(100,200,255,.1);
+
+}
+
+
+/* MEMORY */
+
+.memory-box {
+
+    margin-top:
+        25px;
+
+    padding:
+        20px;
+
+    border-radius:
+        18px;
+
+    background:
+        rgba(5,20,32,.75);
+
+    border:
+        1px solid
+        rgba(70,190,255,.2);
+
+    text-align:
+        left;
+
+}
+
+.memory-title {
+
+    color:
+        #67d9ff;
+
+    font-weight:
+        bold;
+
+    margin-bottom:
+        15px;
+
+    letter-spacing:
+        2px;
+
+}
+
+.memory-item {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+    gap:
+        10px;
+
+    padding:
+        10px;
+
+    margin-bottom:
+        8px;
+
+    background:
+        rgba(255,255,255,.04);
+
+    border-radius:
+        10px;
+
+    color:
+        #c9efff;
+
+}
+
+.delete-memory {
+
+    border:
+        none;
+
+    background:
+        transparent;
+
+    color:
+        #ff6b6b;
+
+    cursor:
+        pointer;
+
+    font-size:
+        16px;
+
+}
+
+.memory-empty {
+
+    color:
+        #607887;
+
+    font-size:
+        13px;
+
+}
+
+@media(max-width:500px) {
+
+    .container {
+
+        padding:
+            20px 0;
+
+    }
+
+    .orb {
+
+        width:
+            150px;
+
+        height:
+            150px;
+
+        margin-top:
+            35px;
+
+    }
+
+    h1 {
+
+        letter-spacing:
+            7px;
+
+    }
+
+    .output {
+
+        font-size:
+            14px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h1>JARVIS</h1>
+
+
+<div class="subtitle">
+
+PERSONAL AI ASSISTANT
+
+</div>
+
+
+<div
+    id="orb"
+    class="orb">
+</div>
+
+
+<div
+    id="status"
+    class="status">
+
+Systems ready.
+
+</div>
+
+
+<button
+    id="talkButton"
+    class="talk-button">
+
+🎤 TALK TO JARVIS
+
+</button>
+
+
+<div
+    id="output"
+    class="output">
+
+<span class="label-jarvis">
+
+JARVIS:
+
+</span>
+
+Hello. I am JARVIS.
+How may I assist you?
+
+</div>
+
+
+<!-- MEMORY -->
+
+<div class="memory-box">
+
+    <div class="memory-title">
+
+        🧠 JARVIS MEMORY
+
+    </div>
+
+
+    <div id="memoryList">
+
+        <div class="memory-empty">
+
+            No memories yet.
+
+        </div>
+
+    </div>
+
+
+    <button
+        id="clearMemory"
+        class="small-button">
+
+        🧹 CLEAR MEMORY
+
+    </button>
+
+</div>
+
+
+<div class="controls">
+
+
+<button
+    id="testVoice"
+    class="small-button">
+
+🔊 Test Voice
+
+</button>
+
+
+<button
+    id="stopVoice"
+    class="small-button">
+
+🔇 Stop Voice
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+<script>
+
+
+/* =====================================================
+   GEMINI API KEY
+===================================================== */
+
+const GEMINI_API_KEY =
+
+"PASTE KEY HERE";
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const orb =
+    document.getElementById("orb");
+
+const status =
+    document.getElementById("status");
+
+const output =
+    document.getElementById("output");
+
+const talkButton =
+    document.getElementById("talkButton");
+
+const testVoice =
+    document.getElementById("testVoice");
+
+const stopVoice =
+    document.getElementById("stopVoice");
+
+const memoryList =
+    document.getElementById("memoryList");
+
+const clearMemory =
+    document.getElementById("clearMemory");
+
+
+/* =====================================================
+   MEMORY
+===================================================== */
+
+let memories =
+
+    JSON.parse(
+
+        localStorage.getItem(
+            "jarvisMemories"
+        ) || "[]"
+
+    );
+
+
+function saveMemories() {
+
+    localStorage.setItem(
+
+        "jarvisMemories",
+
+        JSON.stringify(
+            memories
+        )
+
+    );
+
+}
+
+
+function displayMemories() {
+
+
+    if (
+        memories.length === 0
+    ) {
+
+        memoryList.innerHTML =
+
+            '<div class="memory-empty">' +
+
+            'No memories yet.' +
+
+            '</div>';
+
+        return;
+
+    }
+
+
+    memoryList.innerHTML = "";
+
+
+    memories.forEach(
+
+        function(memory, index) {
+
+
+            const item =
+                document.createElement(
+                    "div"
+                );
+
+
+            item.className =
+                "memory-item";
+
+
+            const text =
+                document.createElement(
+                    "span"
+                );
+
+
+            text.textContent =
+                memory;
+
+
+            const deleteButton =
+                document.createElement(
+                    "button"
+                );
+
+
+            deleteButton.className =
+                "delete-memory";
+
+
+            deleteButton.textContent =
+                "🗑️";
+
+
+            deleteButton.onclick =
+                function() {
+
+
+                    memories.splice(
+                        index,
+                        1
+                    );
+
+
+                    saveMemories();
+
+
+                    displayMemories();
+
+                };
+
+
+            item.appendChild(
+                text
+            );
+
+
+            item.appendChild(
+                deleteButton
+            );
+
+
+            memoryList.appendChild(
+                item
+            );
+
+        }
+
+    );
+
+}
+
+
+displayMemories();
+
+
+/* =====================================================
+   CLEAR MEMORY
+===================================================== */
+
+clearMemory.onclick =
+
+    function() {
+
+
+        memories = [];
+
+
+        saveMemories();
+
+
+        displayMemories();
+
+
+        jarvisReply(
+
+            "All of my local memories have been cleared."
+
+        );
+
+    };
+
+
+/* =====================================================
+   ADD MEMORY
+===================================================== */
+
+function addMemory(
+    memory
+) {
+
+
+    memory =
+        memory.trim();
+
+
+    if (!memory) {
+
+        return;
+
+    }
+
+
+    memories.push(
+        memory
+    );
+
+
+    saveMemories();
+
+
+    displayMemories();
+
+
+    jarvisReply(
+        "I'll remember that."
+    );
+
+}
+
+
+/* =====================================================
+   MEMORY CONTEXT
+===================================================== */
+
+function getMemoryContext() {
+
+
+    if (
+        memories.length === 0
+    ) {
+
+        return "No saved memories.";
+
+    }
+
+
+    return memories
+
+        .map(
+            function(memory) {
+
+                return "- " +
+                       memory;
+
+            }
+        )
+
+        .join("\n");
+
+}
+
+
+/* =====================================================
+   MICROPHONE
+===================================================== */
+
+const SpeechRecognition =
+
+    window.SpeechRecognition ||
+
+    window.webkitSpeechRecognition;
+
+
+let recognition;
+
+
+if (!SpeechRecognition) {
+
+    status.innerText =
+        "Speech recognition is not supported.";
+
+}
+
+else {
+
+
+    recognition =
+        new SpeechRecognition();
+
+
+    recognition.lang =
+        "en-US";
+
+
+    recognition.continuous =
+        false;
+
+
+    recognition.interimResults =
+        false;
+
+
+    talkButton.onclick =
+
+        function() {
+
+
+            speechSynthesis.cancel();
+
+
+            orb.className =
+                "orb listening";
+
+
+            status.innerText =
+                "🎤 Listening...";
+
+
+            talkButton.innerText =
+                "🎤 LISTENING...";
+
+
+            try {
+
+                recognition.start();
+
+            }
+
+            catch(error) {
+
+                console.log(error);
+
+            }
+
+        };
+
+
+    recognition.onstart =
+
+        function() {
+
+
+            orb.className =
+                "orb listening";
+
+
+            status.innerText =
+                "🎤 I'm listening...";
+
+        };
+
+
+    recognition.onresult =
+
+        async function(event) {
+
+
+            const text =
+
+                event
+                .results[0][0]
+                .transcript
+                .trim();
+
+
+            output.innerHTML =
+
+                '<span class="label-you">' +
+
+                'YOU:</span>\n' +
+
+                escapeHTML(
+                    text
+                );
+
+
+            await processCommand(
+                text
+            );
+
+        };
+
+
+    recognition.onerror =
+
+        function(event) {
+
+
+            console.log(
+                "Microphone error:",
+                event.error
+            );
+
+
+            orb.className =
+                "orb";
+
+
+            talkButton.innerText =
+                "🎤 TALK TO JARVIS";
+
+
+            status.innerText =
+
+                "Microphone error: " +
+                event.error;
+
+        };
+
+
+    recognition.onend =
+
+        function() {
+
+
+            if (
+
+                !orb.classList.contains(
+                    "thinking"
+                )
+
+            ) {
+
+
+                orb.className =
+                    "orb";
+
+
+                talkButton.innerText =
+
+                    "🎤 TALK TO JARVIS";
+
+
+                status.innerText =
+
+                    "Systems ready.";
+
+            }
+
+        };
+
+}
+
+
+/* =====================================================
+   COMMAND PROCESSOR
+===================================================== */
+
+async function processCommand(
+    text
+) {
+
+
+    const command =
+        text.toLowerCase();
+
+
+    /* MEMORY */
+
+    if (
+
+        command.startsWith(
+            "remember that "
+        )
+
+    ) {
+
+
+        addMemory(
+
+            text.substring(
+                14
+            )
+
+        );
+
+
+        return;
+
+    }
+
+
+    if (
+
+        command.startsWith(
+            "remember "
+        )
+
+    ) {
+
+
+        addMemory(
+
+            text.substring(
+                9
+            )
+
+        );
+
+
+        return;
+
+    }
+
+
+    /* SHOW MEMORY */
+
+    if (
+
+        command.includes(
+            "what do you remember"
+        )
+
+        ||
+
+        command.includes(
+            "show my memories"
+        )
+
+        ||
+
+        command.includes(
+            "what are my memories"
+        )
+
+    ) {
+
+
+        if (
+            memories.length === 0
+        ) {
+
+
+            jarvisReply(
+
+                "I don't have any saved memories yet."
+
+            );
+
+
+        }
+
+        else {
+
+
+            jarvisReply(
+
+                "Here's what I remember. " +
+
+                memories.join(
+                    ". "
+                )
+
+            );
+
+        }
+
+
+        return;
+
+    }
+
+
+    /* FORGET */
+
+    if (
+
+        command.startsWith(
+            "forget "
+        )
+
+    ) {
+
+
+        const target =
+
+            command
+            .substring(7)
+            .trim();
+
+
+        let removed =
+            false;
+
+
+        memories =
+
+            memories.filter(
+
+                function(memory) {
+
+
+                    if (
+
+                        memory
+                        .toLowerCase()
+                        .includes(
+                            target
+                        )
+
+                    ) {
+
+                        removed =
+                            true;
+
+                        return false;
+
+                    }
+
+
+                    return true;
+
+                }
+
+            );
+
+
+        saveMemories();
+
+
+        displayMemories();
+
+
+        jarvisReply(
+
+            removed
+
+            ?
+
+            "I've forgotten that."
+
+            :
+
+            "I couldn't find that memory."
+
+        );
+
+
+        return;
+
+    }
+
+
+    /* CLEAR */
+
+    if (
+
+        command.includes(
+            "clear all memory"
+        )
+
+        ||
+
+        command.includes(
+            "clear my memory"
+        )
+
+        ||
+
+        command.includes(
+            "forget everything"
+        )
+
+    ) {
+
+
+        memories = [];
+
+
+        saveMemories();
+
+
+        displayMemories();
+
+
+        jarvisReply(
+
+            "All of my local memories have been cleared."
+
+        );
+
+
+        return;
+
+    }
+
+
+    /* WEBSITES */
+
+    const websites = {
+
+        youtube:
+            "https://www.youtube.com",
+
+        google:
+            "https://www.google.com",
+
+        roblox:
+            "https://www.roblox.com",
+
+        discord:
+            "https://discord.com/app",
+
+        spotify:
+            "https://open.spotify.com",
+
+        twitch:
+            "https://www.twitch.tv",
+
+        reddit:
+            "https://www.reddit.com",
+
+        gmail:
+            "https://mail.google.com"
+
+    };
+
+
+    for (
+        const site in websites
+    ) {
+
+
+        if (
+
+            command.includes(
+                "open " + site
+            )
+
+            ||
+
+            command.includes(
+                "go to " + site
+            )
+
+            ||
+
+            command.includes(
+                "launch " + site
+            )
+
+        ) {
+
+
+            openWebsite(
+
+                site,
+
+                websites[site]
+
+            );
+
+
+            return;
+
+        }
+
+    }
+
+
+    /* NATURAL SEARCH */
+
+    if (
+
+        command.includes(
+            "search"
+        )
+
+        ||
+
+        command.includes(
+            "look up"
+        )
+
+        ||
+
+        command.includes(
+            "find me"
+        )
+
+        ||
+
+        command.includes(
+            "google"
+        )
+
+        ||
+
+        command.includes(
+            "youtube"
+        )
+
+    ) {
+
+
+        const result =
+
+            await understandSearch(
+                text
+            );
+
+
+        if (result) {
+
+
+            if (
+
+                result.engine ===
+                "youtube"
+
+            ) {
+
+
+                searchYouTube(
+                    result.query
+                );
+
+
+            }
+
+            else {
+
+
+                searchGoogle(
+                    result.query
+                );
+
+            }
+
+
+            return;
+
+        }
+
+    }
+
+
+    /* NORMAL AI */
+
+    await askGemini(
+        text
+    );
+
+}
+
+
+/* =====================================================
+   SEARCH DETECTOR
+===================================================== */
+
+async function understandSearch(
+    text
+) {
+
+
+    try {
+
+
+        const response =
+
+            await fetch(
+
+                "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=" +
+
+                GEMINI_API_KEY,
+
+                {
+
+                    method:
+                        "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body:
+
+                        JSON.stringify({
+
+                            contents: [
+
+                                {
+
+                                    parts: [
+
+                                        {
+
+                                            text:
+
+`Decide whether this request is asking for a web search.
+
+Return ONLY JSON.
+
+If it is a search:
+
+{
+ "search": true,
+ "engine": "google",
+ "query": "search words"
+}
+
+Use "youtube" only when the user clearly wants YouTube.
+
+Otherwise:
+
+{
+ "search": false,
+ "engine": "google",
+ "query": ""
+}
+
+User request:
+${text}`
+
+                                        }
+
+                                    ]
+
+                                }
+
+                            ]
+
+                        })
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        const raw =
+
+            data
+            ?.candidates?.[0]
+            ?.content?.parts?.[0]
+            ?.text;
+
+
+        if (!raw) {
+
+            return null;
+
+        }
+
+
+        const cleaned =
+
+            raw
+            .replace(
+                /```json/g,
+                ""
+            )
+            .replace(
+                /```/g,
+                ""
+            )
+            .trim();
+
+
+        const result =
+            JSON.parse(
+                cleaned
+            );
+
+
+        if (
+
+            result.search === true
+
+            &&
+
+            result.query
+
+        ) {
+
+            return result;
+
+        }
+
+
+        return null;
+
+    }
+
+
+    catch(error) {
+
+
+        console.log(
+            "Search detection error:",
+            error
+        );
+
+
+        return null;
+
+    }
+
+}
+
+
+/* =====================================================
+   OPEN WEBSITE
+===================================================== */
+
+function openWebsite(
+    name,
+    url
+) {
+
+
+    output.innerHTML =
+
+        '<span class="label-jarvis">' +
+
+        'JARVIS:</span>\n' +
+
+        "Opening " +
+
+        escapeHTML(
+            name
+        ) +
+
+        "...";
+
+
+    status.innerText =
+        "🌐 Opening " + name;
+
+
+    speak(
+        "Opening " + name
+    );
+
+
+    window.open(
+        url,
+        "_blank"
+    );
+
+}
+
+
+/* =====================================================
+   GOOGLE SEARCH
+===================================================== */
+
+function searchGoogle(
+    query
+) {
+
+
+    const url =
+
+        "https://www.google.com/search?q=" +
+
+        encodeURIComponent(
+            query
+        );
+
+
+    output.innerHTML =
+
+        '<span class="label-jarvis">' +
+
+        'JARVIS:</span>\n' +
+
+        "Searching Google for " +
+
+        escapeHTML(
+            query
+        ) +
+
+        "...";
+
+
+    status.innerText =
+        "🔎 Searching Google";
+
+
+    speak(
+
+        "Searching Google for " +
+        query
+
+    );
+
+
+    window.open(
+        url,
+        "_blank"
+    );
+
+}
+
+
+/* =====================================================
+   YOUTUBE SEARCH
+===================================================== */
+
+function searchYouTube(
+    query
+) {
+
+
+    const url =
+
+        "https://www.youtube.com/results?search_query=" +
+
+        encodeURIComponent(
+            query
+        );
+
+
+    output.innerHTML =
+
+        '<span class="label-jarvis">' +
+
+        'JARVIS:</span>\n' +
+
+        "Searching YouTube for " +
+
+        escapeHTML(
+            query
+        ) +
+
+        "...";
+
+
+    status.innerText =
+        "▶️ Searching YouTube";
+
+
+    speak(
+
+        "Searching YouTube for " +
+        query
+
+    );
+
+
+    window.open(
+        url,
+        "_blank"
+    );
+
+}
+
+
+/* =====================================================
+   GEMINI
+===================================================== */
+
+async function askGemini(
+    question
+) {
+
+
+    if (
+
+        GEMINI_API_KEY ===
+        "PASTE_YOUR_GEMINI_KEY_HERE"
+
+    ) {
+
+
+        jarvisReply(
+
+            "Your Gemini API key has not been added yet."
+
+        );
+
+
+        return;
+
+    }
+
+
+    orb.className =
+        "orb thinking";
+
+
+    status.innerText =
+        "🤖 JARVIS is thinking...";
+
+
+    talkButton.innerText =
+        "🤖 THINKING...";
+
+
+    try {
+
+
+        const response =
+
+            await fetch(
+
+                "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=" +
+
+                GEMINI_API_KEY,
+
+                {
+
+                    method:
+                        "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body:
+
+                        JSON.stringify({
+
+                            system_instruction: {
+
+                                parts: [
+
+                                    {
+
+                                        text:
+
+`You are JARVIS, a futuristic personal AI assistant.
+
+Be helpful, intelligent, friendly and concise.
+
+Your answers will be spoken aloud.
+
+Here is the user's saved local memory:
+
+${getMemoryContext()}
+
+Use those memories when relevant.
+
+Do not claim to have performed computer actions unless the website system actually performed them.`
+
+                                    }
+
+                                ]
+
+                            },
+
+                            contents: [
+
+                                {
+
+                                    parts: [
+
+                                        {
+
+                                            text:
+                                                question
+
+                                        }
+
+                                    ]
+
+                                }
+
+                            ]
+
+                        })
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+
+            throw new Error(
+
+                data?.error?.message ||
+
+                "Gemini request failed."
+
+            );
+
+        }
+
+
+        const answer =
+
+            data
+            ?.candidates?.[0]
+            ?.content?.parts?.[0]
+            ?.text;
+
+
+        if (!answer) {
+
+
+            throw new Error(
+
+                "Gemini did not return an answer."
+
+            );
+
+        }
+
+
+        jarvisReply(
+            answer
+        );
+
+    }
+
+
+    catch(error) {
+
+
+        console.error(
+            error
+        );
+
+
+        orb.className =
+            "orb";
+
+
+        talkButton.innerText =
+            "🎤 TALK TO JARVIS";
+
+
+        status.innerText =
+            "❌ Gemini error";
+
+
+        output.innerHTML =
+
+            '<span class="label-jarvis">' +
+
+            'JARVIS:</span>\n' +
+
+            escapeHTML(
+                error.message
+            );
+
+    }
+
+}
+
+
+/* =====================================================
+   JARVIS REPLY
+===================================================== */
+
+function jarvisReply(
+    text
+) {
+
+
+    orb.className =
+        "orb";
+
+
+    talkButton.innerText =
+        "🎤 TALK TO JARVIS";
+
+
+    output.innerHTML =
+
+        '<span class="label-jarvis">' +
+
+        'JARVIS:</span>\n' +
+
+        escapeHTML(
+            text
+        );
+
+
+    speak(
+        text
+    );
+
+}
+
+
+/* =====================================================
+   HIGHER QUALITY BROWSER VOICE
+===================================================== */
+
+let availableVoices = [];
+
+
+function loadVoices() {
+
+    availableVoices =
+        window.speechSynthesis
+        .getVoices();
+
+}
+
+
+loadVoices();
+
+
+window.speechSynthesis
+    .onvoiceschanged =
+    loadVoices;
+
+
+/* =====================================================
+   SPEAK
+===================================================== */
+
+function speak(
+    text
+) {
+
+
+    window.speechSynthesis.cancel();
+
+
+    setTimeout(
+
+        function() {
+
+
+            loadVoices();
+
+
+            let selectedVoice =
+
+                availableVoices.find(
+
+                    function(voice) {
+
+                        const name =
+                            voice.name
+                            .toLowerCase();
+
+                        return (
+
+                            voice.lang
+                            .toLowerCase()
+                            .startsWith(
+                                "en"
+                            )
+
+                            &&
+
+                            (
+
+                                name.includes(
+                                    "natural"
+                                )
+
+                                ||
+
+                                name.includes(
+                                    "enhanced"
+                                )
+
+                                ||
+
+                                name.includes(
+                                    "premium"
+                                )
+
+                                ||
+
+                                name.includes(
+                                    "neural"
+                                )
+
+                            )
+
+                        );
+
+                    }
+
+                );
+
+
+            if (!selectedVoice) {
+
+
+                selectedVoice =
+
+                    availableVoices.find(
+
+                        function(voice) {
+
+                            return (
+
+                                voice.lang ===
+                                "en-US"
+
+                            );
+
+                        }
+
+                    );
+
+            }
+
+
+            if (!selectedVoice) {
+
+
+                selectedVoice =
+
+                    availableVoices.find(
+
+                        function(voice) {
+
+                            return (
+
+                                voice.lang
+                                .toLowerCase()
+                                .startsWith(
+                                    "en"
+                                )
+
+                            );
+
+                        }
+
+                    );
+
+            }
+
+
+            const utterance =
+
+                new SpeechSynthesisUtterance(
+                    text
+                );
+
+
+            if (
+                selectedVoice
+            ) {
+
+                utterance.voice =
+                    selectedVoice;
+
+            }
+
+
+            utterance.rate =
+                0.90;
+
+
+            utterance.pitch =
+                0.78;
+
+
+            utterance.volume =
+                1;
+
+
+            utterance.onstart =
+
+                function() {
+
+                    status.innerText =
+                        "🔊 Speaking...";
+
+                };
+
+
+            utterance.onend =
+
+                function() {
+
+                    status.innerText =
+                        "Systems ready.";
+
+                    orb.className =
+                        "orb";
+
+                    talkButton.innerText =
+                        "🎤 TALK TO JARVIS";
+
+                };
+
+
+            utterance.onerror =
+
+                function(error) {
+
+                    console.log(
+                        "Voice error:",
+                        error
+                    );
+
+                    status.innerText =
+                        "Voice error.";
+
+                };
+
+
+            window.speechSynthesis
+                .speak(
+                    utterance
+                );
+
+
+        },
+
+        100
+
+    );
+
+}
+
+
+/* =====================================================
+   TEST VOICE
+===================================================== */
+
+testVoice.onclick =
+
+    function() {
+
+
+        speak(
+
+            "Hello. I am JARVIS. " +
+
+            "Voice systems are operational."
+
+        );
+
+    };
+
+
+/* =====================================================
+   STOP VOICE
+===================================================== */
+
+stopVoice.onclick =
+
+    function() {
+
+
+        window.speechSynthesis.cancel();
+
+
+        status.innerText =
+            "Voice stopped.";
+
+    };
+
+
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
+
+function escapeHTML(
+    text
+) {
+
+
+    const div =
+        document.createElement(
+            "div"
+        );
+
+
+    div.textContent =
+        text;
+
+
+    return div.innerHTML;
+
+}
+
+</script>
+
+</body>
+
+</html>
